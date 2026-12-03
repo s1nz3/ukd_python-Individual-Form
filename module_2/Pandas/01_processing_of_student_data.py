@@ -14,8 +14,8 @@ def check_grades(x):
 df = pd.DataFrame({
     "Name":[fake.name() for _ in range(100)],
     "Age":[np.random.randint(15, 31) for _ in range(100)],
-    "Math Grade":[np.random.randint(0, 100) for _ in range(100)],
-    "Programming Grade":[np.random.randint(0, 100) for _ in range(100)],
+    "Math Grade":[np.random.randint(0, 101) for _ in range(100)],
+    "Programming Grade":[np.random.randint(0, 101) for _ in range(100)],
 
 })
 
