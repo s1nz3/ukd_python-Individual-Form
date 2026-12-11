@@ -1,4 +1,3 @@
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -6,26 +5,14 @@ import torchvision.transforms as transforms
 from PIL import Image, ImageOps
 import matplotlib.pyplot as plt
 
+from model import SimpleNet
 
-class SimpleNet(nn.Module):
-    def __init__(self):
-        super(SimpleNet, self).__init__()
-        self.fc1 = nn.Linear(784, 128)
-        self.fc2 = nn.Linear(128, 64)
-        self.fc3 = nn.Linear(64, 10)
-
-    def forward(self, x):
-        x = x.view(-1, 784)
-        x = F.relu(self.fc1(x))
-        x = F.relu(self.fc2(x))
-        x = self.fc3(x)
-        return x
-
+import __main__
+__main__.SimpleNet = SimpleNet
 
 model = torch.load("mnist_model.pth", weights_only=False)
 
 model.eval()
-
 
 
 def load_image(image_path):
@@ -86,8 +73,8 @@ def predict(image_path):
 
     fig.suptitle(f"Передбачена цифра: {predicted_digit} | Упевненість: {confidence:.2f}%")
     plt.show()
-    
 
+    return predicted_digit, confidence
 
 
 
