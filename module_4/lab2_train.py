@@ -31,14 +31,16 @@ test_loader = torch.utils.data.DataLoader(
 class SimpleNet(nn.Module):
     def __init__(self):
         super(SimpleNet, self).__init__()
-        self.fc1 = nn.Linear(784, 128)
-        self.fc2 = nn.Linear(128, 64)       # input і hiden шари  
-        self.fc3 = nn.Linear(64, 10)        # останній hiden шар і результат (10, тому що в нашому dataset цифри від 0-9)
+        self.fc1 = nn.Linear(784, 256)       # input і hiden шари
+        self.fc2 = nn.Linear(256, 128)        # input і hiden шари
+        self.fc3 = nn.Linear(128, 10)         # input і hiden шари  
+        #self.fc4 = nn.Linear(32, 10)         # останній hiden шар і результат (10, тому що в нашому dataset цифри від 0-9)
     
     def forward(self, x):
         x = x.view(-1, 784)
         x = F.relu(self.fc1(x))
         x = F.relu(self.fc2(x))
+        #x = F.relu(self.fc3(x))
         x = self.fc3(x)
         
         return x
@@ -52,7 +54,7 @@ criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 
 
-num_epochs = 5
+num_epochs = 25
 
 time_start = time.time()
 
@@ -95,7 +97,9 @@ for epoch in range(num_epochs):
 
 time_end = time.time()
 
-print(f"Тривалість навчання: {time_end - time_start:.2f} сек")
+sekund = time_end - time_start
+
+print(f"Тривалість навчання: {sekund:.2f} сек | {sekund / 60:.2f} хв")
 
 
 model.eval()
